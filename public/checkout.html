@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Gutter Cleaning | Gutter Pros</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="/">Gutter Pros</a>
+  </header>
+
+  <section class="checkout">
+    <h1>Book your gutter cleaning</h1>
+    <p class="price">$49</p>
+    <form id="checkout-form">
+      <label>Full name <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Service address <input name="address" required></label>
+      <label>Preferred date <input name="date" type="date" required></label>
+      <button class="btn" type="submit">Pay $49</button>
+      <p id="error" class="error"></p>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (data.url) {
+        window.location = data.url;
+      } else {
+        document.getElementById("error").textContent = data.error;
+      }
+    });
+  </script>
+</body>
+</html>
