@@ -28,16 +28,21 @@
     document.getElementById("checkout-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const body = Object.fromEntries(new FormData(e.target));
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-      if (data.url) {
-        window.location = data.url;
-      } else {
-        document.getElementById("error").textContent = data.error;
+      const error = document.getElementById("error");
+      try {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (data.url) {
+          window.location = data.url;
+        } else {
+          error.textContent = data.error;
+        }
+      } catch (err) {
+        error.textContent = "Something went wrong. Please try again.";
       }
     });
   </script>

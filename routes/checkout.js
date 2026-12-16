@@ -6,8 +6,8 @@ const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
 const SITE_URL = process.env.SITE_URL || "http://localhost:3000";
 
-// Standard gutter cleaning, $49 flat
-const GUTTER_CLEANING_PRICE = 49;
+// Standard gutter cleaning, $49 flat. Stripe amounts are in cents.
+const GUTTER_CLEANING_PRICE_CENTS = 4900;
 
 router.post("/api/checkout", async (req, res) => {
   const { name, email, address, date } = req.body;
@@ -25,7 +25,7 @@ router.post("/api/checkout", async (req, res) => {
           quantity: 1,
           price_data: {
             currency: "usd",
-            unit_amount: GUTTER_CLEANING_PRICE,
+            unit_amount: GUTTER_CLEANING_PRICE_CENTS,
             product_data: {
               name: "Standard gutter cleaning",
               description: `Service at ${address} on ${date}`,
