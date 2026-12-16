@@ -15,3 +15,8 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b
 .price-card { display: inline-block; background: #fff; padding: 32px 40px; border-radius: 12px; border: 2px solid #1f6f4a; }
 .price { font-size: 48px; font-weight: 800; color: #1f6f4a; margin: 8px 0; }
 footer { padding: 32px; text-align: center; background: #fff; border-top: 1px solid #e3eaef; }
+.checkout { max-width: 480px; margin: 48px auto; padding: 32px; background: #fff; border-radius: 12px; border: 1px solid #e3eaef; text-align: center; }
+.checkout form { display: grid; gap: 14px; text-align: left; margin-top: 16px; }
+.checkout label { display: grid; gap: 6px; font-weight: 600; }
+.checkout input { padding: 10px 12px; border: 1px solid #c9d4dc; border-radius: 8px; font-size: 16px; }
+.error { color: #b42318; min-height: 1em; }
